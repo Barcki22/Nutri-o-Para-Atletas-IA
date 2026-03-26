@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrição Futebol de Elite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .bg-pitch { background-color: #0d1b2a; }
+        .accent-green { color: #00f5d4; }
+        .bg-accent { background-color: #00f5d4; }
+        .card { background-color: #1b263b; border: 1px solid #415a77; }
+    </style>
+</head>
+<body class="bg-pitch text-gray-100 min-h-screen p-4 md:p-8">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold mb-2">
+                <i class="fas fa-futbol accent-green mr-2"></i>
+                Especialista em Nutrição para Futebolistas
+            </h1>
+            <p class="text-gray-400">Maximizar performance, acelerar recuperação e prevenir lesões.</p>
+        </header>
+
+        <!-- Main Form -->
+        <div class="card rounded-xl p-6 shadow-2xl mb-8">
+            <h2 class="text-xl font-semibold mb-6 flex items-center">
+                <i class="fas fa-user-edit accent-green mr-3"></i>
+                Perfil do Atleta
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <label class="block text-sm font-medium mb-2">Peso (kg)</label>
+                    <input type="number" id="weight" value="75" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-emerald-400 transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Posição</label>
+                    <select id="position" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-emerald-400 transition">
+                        <option value="goleiro">Goleiro</option>
+                        <option value="zagueiro">Zagueiro</option>
+                        <option value="lateral">Lateral</option>
+                        <option value="meia">Meio-Campista</option>
+                        <option value="atacante">Atacante</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Tipo de Dia</label>
+                    <select id="dayType" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-emerald-400 transition">
+                        <option value="matchDay">Dia de Jogo (Match Day)</option>
+                        <option value="intenseTraining">Treino Intenso</option>
+                        <option value="recoveryDay">Descanso/Recuperação</option>
+                    </select>
+                </div>
+            </div>
+            <button onclick="generatePlan()" class="w-full mt-8 bg-accent hover:bg-emerald-300 text-slate-900 font-bold py-3 rounded-lg transition transform hover:scale-[1.01] flex items-center justify-center">
+                <i class="fas fa-chart-line mr-2"></i>
+                Gerar Estratégia Nutricional
+            </button>
+        </div>
+
+        <!-- Results Section (Hidden by default) -->
+        <div id="results" class="hidden space-y-8 animate-fade-in">
+            <!-- Summary Header -->
+            <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-6">
+                <h3 id="analysisHeader" class="text-lg font-bold accent-green mb-2"></h3>
+                <p id="strategyDescription" class="text-gray-300"></p>
+            </div>
+
+            <!-- Meal Plan Table -->
+            <div class="card rounded-xl p-6 overflow-hidden">
+                <h3 class="text-xl font-semibold mb-4 flex items-center">
+                    <i class="fas fa-utensils accent-green mr-3"></i>
+                    Plano de Refeições
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="bg-slate-800 text-gray-400 text-sm">
+                            <tr>
+                                <th class="p-4">Momento</th>
+                                <th class="p-4">Sugestão de Alimentos</th>
+                                <th class="p-4">Objetivo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mealTableBody" class="divide-y divide-slate-700">
+                            <!-- JS injected rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Hydration -->
+                <div class="card rounded-xl p-6">
+                    <h3 class="text-xl font-semibold mb-4 flex items-center">
+                        <i class="fas fa-tint accent-green mr-3"></i>
+                        Protocolo de Hidratação
+                    </h3>
+                    <ul id="hydrationList" class="space-y-4 text-gray-300">
+                        <!-- JS injected list -->
+                    </ul>
+                </div>
+
+                <!-- Supplements & Performance -->
+                <div class="card rounded-xl p-6">
+                    <h3 class="text-xl font-semibold mb-4 flex items-center">
+                        <i class="fas fa-pills accent-green mr-3"></i>
+                        Suplementação & Dicas
+                    </h3>
+                    <div id="tipsContent" class="space-y-4">
+                        <!-- JS injected content -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recovery Rule (4Rs) -->
+            <div id="recoverySection" class="hidden bg-blue-900/20 border border-blue-500/30 rounded-xl p-6">
+                <h3 class="text-lg font-bold text-blue-400 mb-4">Janela de Recuperação: Regra dos 4Rs</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="text-center p-3 bg-slate-800/50 rounded-lg">
+                        <span class="block font-bold text-blue-400">Reidratar</span>
+                        <span class="text-xs text-gray-400">Água + Eletrólitos</span>
+                    </div>
+                    <div class="text-center p-3 bg-slate-800/50 rounded-lg">
+                        <span class="block font-bold text-emerald-400">Reabastecer</span>
+                        <span class="text-xs text-gray-400">Glicogênio (Carbos)</span>
+                    </div>
+                    <div class="text-center p-3 bg-slate-800/50 rounded-lg">
+                        <span class="block font-bold text-orange-400">Reparar</span>
+                        <span class="text-xs text-gray-400">Proteínas (Músculo)</span>
+                    </div>
+                    <div class="text-center p-3 bg-slate-800/50 rounded-lg">
+                        <span class="block font-bold text-purple-400">Revitalizar</span>
+                        <span class="text-xs text-gray-400">Micronutrientes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const nutritionData = {
+            dayTypes: {
+                matchDay: {
+                    title: "Dia de Jogo (Match Day)",
+                    strategy: "Foco total em carboidratos de fácil digestão e hidratação. Otimizar estoques de glicogênio e manter foco cognitivo.",
+                    performanceTip: "Aumente o consumo de carboidratos 24h antes da partida para estocar glicogênio ao máximo.",
+                    meals: [
+                        { time: "Pré-Jogo (3-4h antes)", food: "Macarrão branco ou arroz com frango grelhado. Baixo teor de fibras e gorduras para evitar desconforto gástrico.", goal: "Estoque de Glicogênio" },
+                        { time: "Pré-Jogo (1h antes)", food: "Palatinose ou fruta (banana madura) + mel. Evitar alimentos que causem peso.", goal: "Energia estável" },
+                        { time: "Intervalo", food: "Gel de carboidrato + 200ml de bebida isotônica.", goal: "Manutenção da performance" },
+                        { time: "Janela de Recuperação (Imediato)", food: "Shake 4Rs: Proteína isolada + Carboidrato rápido + Água + Sal.", goal: "Reidratar e Reabastecer" }
+                    ]
+                },
+                intenseTraining: {
+                    title: "Dia de Treino Intenso",
+                    strategy: "Aporte energético elevado para suportar a carga e acelerar a reparação tecidual pós-esforço.",
+                    performanceTip: "Mantenha a ingestão de proteínas fracionada ao longo do dia para manter o balanço nitrogenado positivo.",
+                    meals: [
+                        { time: "Café da Manhã", food: "Ovos, pão de fermentação natural e suco de beterraba.", goal: "Base para o treino" },
+                        { time: "Intra-Treino", food: "Água com eletrólitos. Se >90min, adicionar carbos líquidos.", goal: "Hidratação e eletrólitos" },
+                        { time: "Pós-Treino", food: "Whey Protein + Creatina + Arroz/Batata Doce.", goal: "Reparar e Reabastecer" },
+                        { time: "Jantar", food: "Peixe ou Carne magra com vegetais verde-escuros e azeite.", goal: "Anti-inflamatório" }
+                    ]
+                },
+                recoveryDay: {
+                    title: "Dia de Descanso/Recuperação",
+                    strategy: "Controle calórico moderado, foco em reparação tecidual (proteínas) e aporte de antioxidantes.",
+                    performanceTip: "Dia ideal para focar em micronutrientes e sono de qualidade para regeneração hormonal.",
+                    meals: [
+                        { time: "Café da Manhã", food: "Iogurte grego, frutas vermelhas (berries) e chia.", goal: "Antioxidantes e Proteína" },
+                        { time: "Almoço", food: "Salada colorida, frango/tofu e pequena porção de carboidrato complexo.", goal: "Manutenção" },
+                        { time: "Lanche", food: "Mix de castanhas e uma fruta.", goal: "Gorduras boas" },
+                        { time: "Ceia", food: "Queijo cottage ou shake de caseína.", goal: "Reparo noturno" }
+                    ]
+                }
+            },
+            positions: {
+                goleiro: { tip: "Menor quilometragem, mas alta exigência de potência e força explosiva.", demand: "Potência Explosiva" },
+                zagueiro: { tip: "Foco em força e estabilidade. Proteínas são fundamentais para manter massa muscular em duelos físicos.", demand: "Força e Potência" },
+                lateral: { tip: "Alta quilometragem e sprints repetidos. Necessita de aporte de carboidratos superior (6-8g/kg).", demand: "Alta Resistência" },
+                meia: { tip: "Motor do time. Maior demanda de glicogênio. Foco em carboidratos complexos e hidratação constante.", demand: "Endurance e Resistência" },
+                atacante: { tip: "Foco em explosão, velocidade e finalização. Equilíbrio entre glicogênio e creatina.", demand: "Velocidade Explosiva" }
+            }
+        };
+
+        function generatePlan() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const position = document.getElementById('position').value;
+            const dayType = document.getElementById('dayType').value;
+
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.classList.remove('hidden');
+
+            const posData = nutritionData.positions[position];
+            const dayData = nutritionData.dayTypes[dayType];
+            
+            // 1. Análise de Demanda
+            document.getElementById('analysisHeader').innerText = `Análise de Demanda: Atleta [${position.toUpperCase()}] | ${dayData.title}`;
+            document.getElementById('strategyDescription').innerText = `${dayData.strategy} ${posData.tip}`;
+
+            // 2. Meal Table
+            const tableBody = document.getElementById('mealTableBody');
+            tableBody.innerHTML = '';
+            
+            // Ajuste de carboidratos baseado na posição
+            const isHighMileage = position === 'lateral' || position === 'meia';
+            
+            dayData.meals.forEach(meal => {
+                let foodDescription = meal.food;
+                if (isHighMileage && (dayType === 'matchDay' || dayType === 'intenseTraining')) {
+                    foodDescription += " <span class='text-xs bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded'>+ Porção extra de carbos</span>";
+                }
+
+                const row = `<tr>
+                    <td class="p-4 font-semibold text-emerald-400">${meal.time}</td>
+                    <td class="p-4 text-gray-200">${foodDescription}</td>
+                    <td class="p-4 text-sm text-gray-400">${meal.goal}</td>
+                </tr>`;
+                tableBody.innerHTML += row;
+            });
+
+            // 3. Hydration
+            const baseHydration = (weight * 35).toFixed(0);
+            const hydrationList = document.getElementById('hydrationList');
+            hydrationList.innerHTML = `
+                <li class="flex items-start">
+                    <i class="fas fa-check-circle accent-green mt-1 mr-3"></i>
+                    <span><strong>Base:</strong> ${baseHydration}ml/dia (35ml/kg).</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="fas fa-check-circle accent-green mt-1 mr-3"></i>
+                    <span><strong>Eletrólitos:</strong> Considere a perda de Sódio e Potássio no suor intenso. Adicione 500mg de sal se o suor for salgado.</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="fas fa-check-circle accent-green mt-1 mr-3"></i>
+                    <span><strong>Pós-Jogo:</strong> Beber 150% do peso perdido em líquidos nas primeiras 4h.</span>
+                </li>
+            `;
+
+            // 4. Tips & Supplements
+            const tipsContent = document.getElementById('tipsContent');
+            let supplements = `
+                <div class="p-3 bg-slate-800/50 rounded-lg border-l-4 border-emerald-500">
+                    <h4 class="font-bold text-sm">Creatina (Evidência A)</h4>
+                    <p class="text-xs text-gray-400">3-5g diários. Melhora força explosiva e recuperação.</p>
+                </div>
+                <div class="p-3 bg-slate-800/50 rounded-lg border-l-4 border-purple-500">
+                    <h4 class="font-bold text-sm">Nitrato (Suco de Beterraba)</h4>
+                    <p class="text-xs text-gray-400">500ml 2-3h antes. Aumenta eficiência de oxigênio.</p>
+                </div>
+                <div class="p-3 bg-slate-800/50 rounded-lg border-l-4 border-blue-500">
+                    <h4 class="font-bold text-sm">Beta-alanina</h4>
+                    <p class="text-xs text-gray-400">3-6g/dia (fracionado). Tamponamento de acidose em sprints.</p>
+                </div>
+            `;
+            
+            if (dayType === 'matchDay') {
+                supplements += `
+                    <div class="p-3 bg-slate-800/50 rounded-lg border-l-4 border-yellow-500">
+                        <h4 class="font-bold text-sm">Cafeína</h4>
+                        <p class="text-xs text-gray-400">3mg/kg 60min antes. Melhora tempo de reação e foco.</p>
+                    </div>
+                `;
+            }
+
+            // Dica de Performance específica
+            supplements += `
+                <div class="mt-6 p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-lg">
+                    <h4 class="font-bold text-sm accent-green flex items-center">
+                        <i class="fas fa-star mr-2"></i> Dica de Performance
+                    </h4>
+                    <p class="text-sm text-gray-300 mt-1">${dayData.performanceTip}</p>
+                </div>
+            `;
+            tipsContent.innerHTML = supplements;
+
+            // Show recovery section if not recovery day
+            const recoverySection = document.getElementById('recoverySection');
+            if (dayType !== 'recoveryDay') {
+                recoverySection.classList.remove('hidden');
+            } else {
+                recoverySection.classList.add('hidden');
+            }
+
+            // Scroll to results
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
